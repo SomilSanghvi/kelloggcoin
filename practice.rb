@@ -27,3 +27,23 @@ blockchain = [
 # Anthony's KelloggCoin balance is 2650
 
 # 👇👇👇 Your code HERE 👇👇👇
+
+# ruby practice.rb <- to run the code
+
+balances = {
+  "ben" => 0,
+  "brian" => 0,
+  "evan" => 0,
+  "anthony" => 0
+}
+
+  blockchain.each do |transaction|
+    balances[transaction["to_user"]] += transaction["amount"]
+    if transaction["from_user"] != nil
+      balances[transaction["from_user"]] -= transaction["amount"]
+    end
+  end
+
+balances.each do |name, value|
+  puts "#{name.capitalize}'s KelloggCoin balance is #{value}"
+  end
